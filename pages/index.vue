@@ -29,15 +29,15 @@ const dateNum = computed(() => stats.value?.days ?? 0)
             <a
               href="https://qm.qq.com/q/flBStssyFa"
               target="_blank"
-              class="flex items-center rounded-s-md bg-base-200 px-4 py-2 text-base-content transition-colors hover:bg-base-content/15"
+              class="flex items-center rounded-s-md bg-base-200 px-4 py-2 text-sm font-medium text-base-content transition-colors hover:bg-base-content/15"
             > QQ咨询群 </a>
             <a
               href="https://doc.pcywwxzx.top"
               target="_blank"
-              class="flex items-center border-x-1 border-base-content/15 bg-base-200 px-4 py-2 text-base-content transition-colors hover:bg-base-content/15"
+              class="flex items-center border-x-1 border-base-content/15 bg-base-200 px-4 py-2 text-sm font-medium text-base-content transition-colors hover:bg-base-content/15"
             > 维修文档 </a>
             <button
-              class="flex cursor-pointer items-center rounded-e-md bg-base-200 px-4 py-2 text-base-content transition-colors hover:bg-base-content/15"
+              class="flex cursor-pointer items-center rounded-e-md bg-base-200 px-4 py-2 text-sm font-medium text-base-content transition-colors hover:bg-base-content/15"
               @click="navigateTo('/manage')"
             >
               管理后台

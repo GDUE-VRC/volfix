@@ -1,11 +1,15 @@
-let solver: (() => Promise<{ token: string }>) | null = null
+import type { CapProgressEvent, Cap as CapWidget } from '@cap.js/widget'
 
-export async function solveCap() {
-  if (!solver) {
+let cap: CapWidget | null = null
+
+export async function solveCap(onProgress?: (progress: number) => void) {
+  if (!cap) {
     const { default: Cap } = await import('@cap.js/widget')
-    const cap = new Cap({ apiEndpoint: '/api/cap/' })
-    solver = () => cap.solve()
+    cap = new Cap({ apiEndpoint: '/api/cap/' })
   }
 
-  return (await solver()).token
+  const listener = (event: CapProgressEvent) => onProgress?.(event.detail.progress)
+  cap!.addEventListener('progress', listener)
+  const solved = await cap!.solve().finally(() => cap!.widget.removeEventListener('progress', listener))
+  return solved.token
 }

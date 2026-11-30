@@ -4,6 +4,8 @@ import { PAGE_SIZE } from '~/shared/constants'
 
 definePageMeta({ middleware: 'auth' })
 
+const { clear } = useUserSession()
+
 const page = ref(1)
 const actionError = ref('')
 
@@ -36,6 +38,11 @@ function toggleIssue(issue: Issue) {
 
 function deleteIssue(issueId: number) {
   return mutate(`/api/issues/${issueId}`, { method: 'DELETE' })
+}
+
+async function logout() {
+  await clear()
+  await navigateTo('/login')
 }
 </script>
 
@@ -75,33 +82,41 @@ function deleteIssue(issueId: number) {
       </table>
     </div>
 
-    <PaginationRoot
-      v-model:page="page"
-      :total="total"
-      :items-per-page="pageSize"
-      :sibling-count="1"
-      show-edges
-      class="mt-4"
-    >
-      <PaginationList
-        v-slot="{ items }"
-        class="flex items-center gap-1 [&>*]:inline-flex [&>*]:h-8 [&>*]:min-w-8 [&>*]:cursor-pointer [&>*]:items-center [&>*]:justify-center [&>*]:rounded-md [&>*]:px-2 [&>*]:text-sm [&>*]:hover:bg-base-content/10 [&>*:disabled]:pointer-events-none [&>*:disabled]:opacity-40 [&>[data-type=ellipsis]]:cursor-default [&>[data-type=ellipsis]]:hover:bg-transparent"
+    <div class="mt-4 flex flex-wrap items-center justify-center gap-2 px-2">
+      <PaginationRoot
+        v-model:page="page"
+        :total="total"
+        :items-per-page="pageSize"
+        :sibling-count="1"
+        show-edges
       >
-        <PaginationPrev>
-          <Icon name="lucide:chevron-left" class="size-4" />
-        </PaginationPrev>
-        <template v-for="(item, index) in items" :key="index">
-          <PaginationListItem
-            v-if="item.type === 'page'"
-            :value="item.value"
-            class="data-[selected=true]:bg-primary/15 data-[selected=true]:text-primary data-[selected=true]:hover:bg-primary/25"
-          />
-          <PaginationEllipsis v-else />
-        </template>
-        <PaginationNext>
-          <Icon name="lucide:chevron-right" class="size-4" />
-        </PaginationNext>
-      </PaginationList>
-    </PaginationRoot>
+        <PaginationList
+          v-slot="{ items }"
+          class="flex items-center gap-1 [&>*]:inline-flex [&>*]:h-8 [&>*]:min-w-8 [&>*]:cursor-pointer [&>*]:items-center [&>*]:justify-center [&>*]:rounded-md [&>*]:px-2 [&>*]:text-sm [&>*]:hover:bg-base-content/10 [&>*:disabled]:pointer-events-none [&>*:disabled]:opacity-40 [&>[data-type=ellipsis]]:cursor-default [&>[data-type=ellipsis]]:hover:bg-transparent max-[400px]:[&>*]:h-7 max-[400px]:[&>*]:min-w-7 max-[400px]:[&>*]:px-1"
+        >
+          <PaginationPrev>
+            <Icon name="lucide:chevron-left" class="size-4" />
+          </PaginationPrev>
+          <template v-for="(item, index) in items" :key="index">
+            <PaginationListItem
+              v-if="item.type === 'page'"
+              :value="item.value"
+              class="data-[selected=true]:bg-primary/15 data-[selected=true]:text-primary data-[selected=true]:hover:bg-primary/25"
+            />
+            <PaginationEllipsis v-else />
+          </template>
+          <PaginationNext>
+            <Icon name="lucide:chevron-right" class="size-4" />
+          </PaginationNext>
+        </PaginationList>
+      </PaginationRoot>
+      <button
+        class="inline-flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-full text-base-content transition-colors hover:bg-base-content/10"
+        aria-label="退出登录"
+        @click="logout"
+      >
+        <Icon name="lucide:log-out" class="size-4" />
+      </button>
+    </div>
   </div>
 </template>
