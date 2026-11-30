@@ -41,7 +41,7 @@ async function login() {
   <div class="min-h-full flex items-center justify-center">
     <form class="flex w-72 flex-col gap-3" @submit.prevent="login">
       <AppInput v-model="passwd" type="password" placeholder="PassWord" />
-      <AppButton type="submit" :disabled="loading" class="overflow-hidden">
+      <AppButton type="submit" :disabled="loading" class="h-9">
         <span
           v-if="loading"
           class="h-0.5 w-full max-w-32 overflow-hidden rounded-full bg-white/25"
