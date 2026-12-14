@@ -27,7 +27,7 @@ const dateNum = computed(() => stats.value?.days ?? 0)
           </AppButton>
           <div class="flex">
             <a
-              href="https://qm.qq.com/q/flBStssyFa"
+              href="https://qm.qq.com/q/LCgFrVHCcG"
               target="_blank"
               class="flex items-center rounded-s-md bg-base-200 px-4 py-2 text-sm font-medium text-base-content transition-colors hover:bg-base-content/15"
             > QQ咨询群 </a>
